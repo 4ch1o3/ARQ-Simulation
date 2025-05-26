@@ -1,0 +1,107 @@
+.weather-sunny {
+  background-color: #ffd700;
+}
+
+.weather-cloudy {
+  background-color: #507a99;
+}
+
+.weather-rainy {
+  background-color: #9da6ae;
+}
+
+/* open weather map weather list */
+.weather-clear {
+  background-color: #ffd700;
+}
+
+.weather-clouds {
+  /* few clouds */
+  background-color: #a0c4ff;
+}
+
+.weather-scattered-clouds {
+  background-color: #b0c4de;
+}
+
+.weather-broken-clouds {
+  background-color: #708090;
+}
+
+.weather-shower-rain {
+  background-color: #4682b4;
+}
+
+.weather-rain {
+  background-color: #1f456e;
+}
+
+.weather-thunderstorm {
+  background-color: #2f2f4f;
+}
+
+.weather-snow {
+  background-color: #e0f7fa;
+}
+
+.weather-mist {
+  background-color: #c0c0c0;
+}
+
+#box {
+  margin: 32px;
+  border: solid 1px;
+  width: 300px;
+  height: 300px;
+}
+
+select {
+  font-size: 16px;
+  padding: 8px;
+}
+
+.weather-container {
+  display: inline;
+}
+
+h1 {
+  margin-top: 32px;
+}
+
+select {
+  margin-bottom: 32px;
+}
+
+.horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  width: 1200px;
+}
+
+input {
+  display: block;
+  padding: 8px;
+  width: 240px;
+  height: 24px;
+  font-size: 24px;
+  text-align: center;
+}
+
+button {
+  /* height: 24px; */
+  font-size: 16px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 12px;
+  padding-right: 12px;
+  border: 1px solid darkgray;
+  border-radius: 6px;
+}
+
+button:hover {
+  background-color: aliceblue;
+  border: 1px solid deepskyblue;
+  transition: all 0.1s;
+}

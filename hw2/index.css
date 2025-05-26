@@ -1,0 +1,30 @@
+h1 {
+  margin-top: 64px;
+}
+
+/* canvas {
+  border: 2px solid gainsboro;
+} */
+
+.buffer {
+  margin: 16px;
+}
+
+.window {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+button {
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 16px;
+}
+
+#simulation {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="index.js"></script>
+    <script src="select.js"></script>
+    <title>HW1 - Level 1</title>
+  </head>
+  <body>
+    <div align="center">
+      <a href="index.html"><h1>HW1</h1> </a>
+      <h2>Level 1</h2>
+      <div class="weather-container">
+        <div id="box" class="weather"></div>
+        <select class="weather-list" onchange="onSelected(event)">
+          <option value="box">Choose Weather</option>
+          <option value="weather-sunny">Sunny</option>
+          <option value="weather-rainy">Rainy</option>
+          <option value="weather-cloudy">Cloudy</option>
+        </select>
+      </div>
+    </div>
+  </body>
+</html>

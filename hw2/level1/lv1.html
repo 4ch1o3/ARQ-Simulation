@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../index.css" />
+    <script src="index.js"></script>
+    <script type="module" src="send_packet.js"></script>
+    <script type="module" src="send_ack.js"></script>
+    <title>HW2 - Level 1</title>
+  </head>
+  <body onload="draw();">
+    <a href="../index.html">
+      <h1 align="center">HW2 - ARQ Protocol Simulation</h1>
+    </a>
+    <h2 align="center">Level 1</h2>
+    <div id="simulation">
+      <div class="buffer">
+        <h2>Sending Window (window size = 4)</h2>
+        <div class="window">
+          <canvas id="sending-window"></canvas>
+          <button id="send" onclick="sendPacket()">Send</button>
+        </div>
+      </div>
+
+      <div class="buffer">
+        <h2>Receiving Window (window size = 4)</h2>
+        <div class="window" style="display: block">
+          <canvas id="receiving-window"></canvas>
+          <div class="acks" onclick="sendAck(event)">
+            <button class="ack" id="ack0">ACK</button>
+            <button class="ack" id="ack1">ACK</button>
+            <button class="ack" id="ack2">ACK</button>
+            <button class="ack" id="ack3">ACK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
