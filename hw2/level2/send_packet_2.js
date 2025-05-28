@@ -12,7 +12,7 @@ function sendPacket() {
   const srcWindowSize = packetUi.srcWindowSize;
 
   for (let i = 0; i < srcWindowSize; i++) {
-    buffer.push(new Packet(i, i, "sent"));
+    buffer.push(new Packet(i, i, false));
 
     src.fillStyle = "yellow";
     src.fillRect(
@@ -21,6 +21,16 @@ function sendPacket() {
       packetUi.frameWidth - 1, // leave border
       packetUi.frameHeight
     );
+
+    // wait 5 seconds and resend
+    setTimeout(() => {
+      if (!buffer[i]) {
+        let logText = document.createElement("div");
+        logText.innerHTML = "ACK not received, resend packet" + i;
+        document.body.appendChild(logText);
+        // resend
+      }
+    }, 5000);
   }
 
   console.log(buffer);

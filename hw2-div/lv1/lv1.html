@@ -3,7 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HW2 - Lv1</title>
+    <link rel="stylesheet" href="../index.css" />
+    <script src="index.js"></script>
+    <title>Level 1</title>
   </head>
-  <body></body>
+  <body onload="drawAll()">
+    <a href="../index.html"><h1>HW2 - ARQ Protocol Simulation</h1></a>
+    <h2>Level 1</h2>
+    <div class="buffer">
+      <h3>Sending window</h3>
+      <button onclick="send()">Send</button>
+      <!-- <button onclick="slideSendingWindow()">Slide window</button> -->
+      <div class="sending sequence"></div>
+    </div>
+    <div class="buffer">
+      <h3>Receiving window</h3>
+      <div class="receiving sequence"></div>
+    </div>
+  </body>
 </html>

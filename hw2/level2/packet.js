@@ -1,11 +1,11 @@
 export class Packet {
   timerId;
-  state;
+  acked;
   seqNo;
 
-  constructor(seqNo, state) {
+  constructor(seqNo, state, acked) {
     this.timerId = seqNo;
     this.seqNo = seqNo;
-    this.state = state;
+    this.acked = acked;
   }
 }
