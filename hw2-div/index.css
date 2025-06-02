@@ -39,6 +39,9 @@
 .acked {
   background-color: orange;
 }
+.received {
+  background-color: orange;
+}
 
 .window {
   background-color: black;
@@ -48,6 +51,7 @@
 
   /* size * width + size * 4(border) */
   /* width: calc(8 * 64px); */
+  left: 0px;
   height: 78px;
 }
 

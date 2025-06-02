@@ -6,10 +6,6 @@ function log(content) {
   logArea.append(logText);
 }
 
-function run() {
-  sendAll();
-}
-
 function reset() {
   location.reload();
 }

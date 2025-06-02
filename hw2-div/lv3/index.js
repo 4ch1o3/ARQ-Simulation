@@ -1,12 +1,12 @@
 const showAmount = 12;
-const errorRate = 0.9;
+// const errorRate = 0.9;
 
 let seqNo = 0;
 // let ackNo = 0;
 let packetWidth = 64;
-let srcWindowSize = 2;
-let desWindowSize = 2;
-let base = 0;
+let srcWindowSize = 4;
+let desWindowSize = 4;
+// let base = 0;
 
 const timerMap = {};
 
@@ -61,134 +61,137 @@ function drawReceivingWindow(size) {
 }
 
 /** MODIFY UI */
-function slideSendingWindow() {
-  const sendWindow = document.getElementsByClassName("sending window")[0];
+// function slideSender() {
+//   const sendWindow = document.getElementsByClassName("sending window")[0];
 
-  let currentLeft = parseInt(sendWindow.style.left, 10) || base;
-  let seq = document.getElementsByClassName("src packet");
-  let idx = Math.round(currentLeft / packetWidth);
-  console.log(idx);
-  if (
-    currentLeft < packetWidth * srcWindowSize &&
-    seq[idx].className == `src packet ${idx} acked`
-  ) {
-    sendWindow.style.left = `${currentLeft + packetWidth}px`;
-    base = idx;
-  } else {
-    log("not sliding");
-  }
-}
+//   let currentLeft = parseInt(sendWindow.style.left, 10) || base;
+//   let seq = document.getElementsByClassName("src packet");
+//   let idx = Math.round(currentLeft / packetWidth);
+//   console.log(idx);
+//   if (
+//     currentLeft < packetWidth * srcWindowSize &&
+//     seq[idx].className == `src packet ${idx} acked`
+//   ) {
+//     sendWindow.style.left = `${currentLeft + packetWidth}px`;
+//     base = idx;
+//     console.log("now base: " + base);
+//   } else {
+//     console.log("not sliding src");
+//   }
+// }
 
-function slideReceiver() {
-  const rWindow = document.getElementsByClassName("receiving window")[0];
+// function slideReceiver() {
+//   const rWindow = document.getElementsByClassName("receiving window")[0];
 
-  let currentLeft = parseInt(rWindow.style.left, 10) || 0;
-  let seq = document.getElementsByClassName("des packet");
-  let idx = Math.round(currentLeft / packetWidth);
-  console.log(idx);
-  if (
-    currentLeft < packetWidth * srcWindowSize &&
-    seq[idx].className == `des packet ${idx} acked`
-  ) {
-    rWindow.style.left = `${currentLeft + packetWidth}px`;
-    base = idx;
-  } else {
-    log("not sliding");
-  }
-}
+//   let currentLeft = parseInt(rWindow.style.left, 10) || 0;
+//   let seq = document.getElementsByClassName("des packet");
+//   let idx = Math.round(currentLeft / packetWidth);
+//   console.log(idx);
+//   if (
+//     currentLeft < packetWidth * srcWindowSize &&
+//     seq[idx].className == `des packet ${idx} acked`
+//   ) {
+//     rWindow.style.left = `${currentLeft + packetWidth}px`;
+//     base = idx;
+//   } else {
+//     console.log("not sliding des");
+//   }
+// }
 
-/** SENDING */
-function send(seqNo) {
-  log("SEND PACKET\t: sent packet, seqNo=" + seqNo);
-  const seq = document.getElementsByClassName("packet");
+// /** SENDING */
+// function send(seqNo) {
+//   const seq = document.getElementsByClassName("packet");
 
-  if (seqNo < srcWindowSize) {
-    seq[seqNo].className += " sent";
+//   if (seqNo < base + srcWindowSize) {
+//     console.log("SEND PACKET\t: sent packet, seqNo=" + seqNo);
+//     seq[seqNo].className += " sent";
 
-    startTimer(seqNo);
-    ack(seqNo);
-  }
-  // const desSeq = document.getElementsByClassName("des packet");
-  // desSeq[seqNo].className += " acked";
-}
+//     startTimer(seqNo);
+//     ack(seqNo);
+//   }
+// }
 
-function sendAll() {
-  // send every 1 sec
-  for (let i = 0; i < srcWindowSize; i++) {
-    setTimeout(() => {
-      send(i);
-      log(i);
-      startTimer(i);
-    }, i * 1000);
-  }
-}
+// function sendAll() {
+//   // send every 1 sec
+//   for (let i = 0; i < showAmount; i++) {
+//     setTimeout(async () => {
+//       if (i < base + srcWindowSize) {
+//         send(i);
+//         await startTimer(i);
+//       }
+//     }, i * 1000);
+//   }
+// }
 
-function startTimer(seqNo) {
-  const seq = document.getElementsByClassName("packet");
-  const ackedPacket = `src packet ${seqNo} acked`;
+// function startTimer(seqNo) {
+//   const seq = document.getElementsByClassName("packet");
+//   const ackedPacket = `src packet ${seqNo} acked`;
 
-  const timerId = setTimeout(() => {
-    log("TIMER\t: start timer " + seqNo);
+//   const timerId = setTimeout(() => {
+//     console.log("TIMER\t: start timer " + seqNo);
 
-    if (seq[seqNo].className != ackedPacket) {
-      log(`TIMEOUT ${seqNo}`);
-      resend(seqNo);
-      startTimer(seqNo);
-    }
-  }, 5000);
-  log("timerid: " + timerId);
+//     if (seq[seqNo].className != ackedPacket) {
+//       console.log(`TIMEOUT ${seqNo}`);
+//       resend(seqNo);
+//       startTimer(seqNo);
+//     }
+//   }, 5000);
+//   log("timerid: " + timerId);
 
-  return timerId;
-}
+//   return timerId;
+// }
 
-function clearTime(seqNo) {
-  const timerId = timerMap[seqNo];
-  if (timerId) {
-    clearTimeout(timerId);
-    log(`TIMER CLEAR: ${seqNo}`);
-    delete timerMap[seqNo];
-  }
-}
+// function clearTime(seqNo) {
+//   const timerId = timerMap[seqNo];
+//   if (timerId) {
+//     clearTimeout(timerId);
+//     console.log(`TIMER CLEAR: ${seqNo}`);
+//     delete timerMap[seqNo];
+//   }
+// }
 
-function resend(seqNo) {
-  log("RESEND: resending " + seqNo);
+// function resend(seqNo) {
+//   console.log("RESEND: resending " + seqNo);
 
-  send(seqNo);
-  logArea.append(logText);
-}
+//   send(seqNo);
+//   logArea.append(logText);
+// }
 
-function ackUi(seqNo) {
-  console.log(seqNo);
-  const seq = document.getElementsByClassName("src packet");
+// function ackUi(seqNo) {
+//   console.log("seqNo" + seqNo);
+//   const seq = document.getElementsByClassName("src packet");
+//   const desSeq = document.getElementsByClassName("des packet");
 
-  if (seq[seqNo].className == `src packet ${seqNo} sent`) {
-    seq[seqNo].className = seq[seqNo].className.replace("sent", "acked");
-  } else {
-    log("ERROR: no packet received to Ack");
-  }
-}
+//   if (seq[seqNo].className == `src packet ${seqNo} sent`) {
+//     seq[seqNo].className = seq[seqNo].className.replace("sent", "acked");
+//     desSeq[seqNo].className = desSeq[seqNo].className.replace(
+//       "sent",
+//       "received"
+//     );
+//   } else {
+//     console.log("ERROR: no packet received to Ack");
+//   }
+// }
 
-function ack(seqNo) {
-  let p = Math.random();
-  log("Debug: ack p=" + p);
-  let result = false;
+// function ack(seqNo) {
+//   let p = Math.random();
+//   let result = false;
+//   setTimeout(() => {
+//     if (p <= errorRate) {
+//       console.log("ACK " + seqNo);
+//       ackUi(seqNo);
+//       result = true;
+//       clearTime(seqNo);
 
-  setTimeout(() => {
-    if (p <= errorRate) {
-      log("ACK " + seqNo);
-      ackUi(seqNo);
-      result = true;
-      clearTime(seqNo);
+//       slideSender();
+//     } else {
+//       console.log("ACK CORRUPTED");
+//     }
+//   }, Math.random() * 3000);
 
-      slideSendingWindow();
-    } else {
-      log("ACK CORRUPTED");
-    }
-  }, Math.random() * 3000);
-
-  // seqNo++;
-  return result;
-}
+//   // seqNo++;
+//   return result;
+// }
 
 function setSrcWindowOptions() {
   let select = document.getElementsByClassName("sending-window-size")[0];
